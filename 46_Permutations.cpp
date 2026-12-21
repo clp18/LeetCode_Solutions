@@ -1,5 +1,5 @@
-/* 46. Permutations (Medium / Array - Backtracking) 
-Given an array nums of distinct integers, return all the possible permutations. 
+/* 46. Permutations (Medium / Array - Backtracking)
+Given an array nums of distinct integers, return all the possible permutations.
 You can return the answer in any order.
 
 Test Cases provided by LeetCode platform
@@ -14,7 +14,7 @@ Test Cases provided by LeetCode platform
     Example 3:
         Input: nums = [1]
         Output: [[1]]
-        
+
 Constraints:
     1 <= nums.length <= 6
 
@@ -23,39 +23,45 @@ Constraints:
     All the integers of nums are unique.
 */
 
+#include <stdexcept> // std::invalid_argument
+#include <utility>   //std::swap
+#include <vector>    // std::vector
+
 class Solution {
 public:
-    vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> output;
-        output.push_back({nums[0]});
+  std::vector<std::vector<int>> permute(std::vector<int> &nums) {
+    validate(nums);
+    std::vector<std::vector<int>> output;
+    output.push_back({nums[0]});
 
-        if (nums.size() == 1){
-            return output;
+    for (std::size_t i = 1; i < nums.size(); i++) {
+      for (int j = output.size() - 1; j >= 0; j--) {
+        output[j].push_back(nums[i]);
+        output.push_back(output[j]);
+        for (std::size_t c = output[j].size() - 1; c > 0; c--) {
+          if (c != output[j].size() - 1)
+            output.push_back(output.back());
+          std::swap(output.back()[c], output.back()[c - 1]);
         }
-
-        for (int i = 1; i < nums.size(); i++){
-            for (int j = output.size()-1; j >= 0; j--){                
-                output[j].push_back(nums[i]);
-                output.push_back(output[j]);
-                for(int c = output[j].size()-1; c > 0; c--){
-                    if (c!=output[j].size()-1)
-                        output.push_back(output.back());
-                    swap(output.back(), c, c-1);                    
-                }                                                              
-            }
-        }
-        return output;        
+      }
     }
+    return output;
+  }
 
 private:
-    void swap (vector<int>& perm, int indexA, int indexB){
-        // validate indexA and indexB are in ranges
-        if (indexA < 0 || indexB < 0 || indexA >= perm.size() || indexB >= perm.size())
-            return;
-
-        int temp = perm[indexA];
-        perm[indexA] = perm[indexB];
-        perm[indexB] = temp;
-        return;
+  static void validate(const std::vector<int> &nums) {
+    if (nums.empty()) {
+      throw std::invalid_argument("nums length must be >= 1");
     }
+  }
 };
+
+/*
+Local Test Main (C++23, add #include <print>, compile with clang++ -std=c++23):
+
+int main() {
+  std::vector<int> testcase1 = {1, 2, 3};
+  std::println("{}", testcase1);
+  std::println("{}", Solution().permute(testcase1));
+}
+*/

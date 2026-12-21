@@ -1,0 +1,9 @@
+# Local helper functions
+Extra_Functions.cpp
+
+# Compiled binaries
+507_Perfect_Number
+56_Merge_Intervals
+
+# macOS
+.DS_Store
