@@ -61,7 +61,6 @@ public:
 
 /*
 Local Test Main
-*/
 #include <iostream> // std::cout
 
 int main() {
@@ -73,8 +72,5 @@ int main() {
 
   std::string test3 = "pwwkew";
   std::cout << Solution().lengthOfLongestSubstring(test3) << "\n";
-
-  std::string test4 = "\t";
-  std::cout << Solution().lengthOfLongestSubstring(test4) << "\n";
 }
-//*/
+*/
